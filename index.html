@@ -298,4 +298,22 @@ $('full').onclick=async()=>{try{if(document.fullscreenElement){await document.ex
 document.addEventListener('visibilitychange',requestWake);window.addEventListener('pageshow',requestWake);setInterval(()=>{if(model.wakeWanted&&document.visibilityState==='visible'&&!screenLock)requestWake();},45000);
 $('examples').checked=model.examples;$('examples').onchange=e=>{model.examples=e.target.checked;save();renderShopping();renderEvents();};
 renderShopping();tick();setInterval(tick,1000);requestWake();if(!offlineStore)status('Dieser Browser kann Änderungen hier nicht dauerhaft speichern.');
+
+// Private shortcut; no smart-home credentials or device data are used.
+function showGoogleHomeShortcut() {
+  if (!window.fbPrivate || document.getElementById('openGoogleHome')) return;
+  const settings = document.getElementById('openOptions');
+  if (!settings) return;
+  const link = document.createElement('a');
+  link.id = 'openGoogleHome';
+  link.className = 'action';
+  link.style.cssText = 'display:inline-flex;align-items:center;min-height:40px;font-size:.8rem;text-decoration:none;';
+  link.href = 'https://home.google.com/';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = '💡 Google Home öffnen';
+  settings.after(link);
+}
+showGoogleHomeShortcut();
+document.addEventListener('DOMContentLoaded', showGoogleHomeShortcut, {once:true});
 </script></body></html>
